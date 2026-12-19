@@ -6,7 +6,19 @@
 // RAM: меньше процессов и агрессивнее выгрузка вкладок
 // ---------------------------------------------------------------------------
 // Ограничиваем число контентных процессов (по умолчанию Firefox берёт до 8).
-defaultPref("dom.ipc.processCount", 4);
+defaultPref("dom.ipc.processCount", 2);
+// Без предзапуска процесса контента и без Fission (отдельный процесс на каждый сайт).
+defaultPref("dom.ipc.processPrelaunch.enabled", false);
+defaultPref("fission.autostart", false);
+// Короче история назад/вперёд в каждой вкладке (меньше памяти на вкладку).
+defaultPref("browser.sessionhistory.max_entries", 10);
+// Меньше памяти на графику: программная отрисовка вместо GPU-процесса и LLVM-шейдеров.
+defaultPref("layers.acceleration.disabled", true);
+defaultPref("gfx.webrender.software", true);
+defaultPref("gfx.webrender.all", false);
+// Меньше кэшей изображений и JS-кучи.
+defaultPref("image.cache.size", 2097152);
+defaultPref("javascript.options.mem.high_water_mark", 8);
 defaultPref("dom.ipc.processCount.extension", 1);
 defaultPref("dom.ipc.processCount.file", 1);
 // Расширения работают в родительском процессе — минус один процесс.
@@ -57,10 +69,12 @@ defaultPref("app.update.enabled", false);
 defaultPref("app.update.auto", false);
 defaultPref("app.update.background.enabled", false);
 defaultPref("browser.startup.homepage_override.mstone", "ignore");
-defaultPref("browser.aboutwelcome.enabled", false);
+defaultPref("browser.aboutwelcome.enabled", true);
 defaultPref("browser.shell.checkDefaultBrowser", false);
 // Не показываем мастер первого запуска Zen (он всё равно с брендингом Zen).
-defaultPref("zen.welcome-screen.seen", true);
+defaultPref("zen.welcome-screen.seen", false);
+// Язык интерфейса по умолчанию — русский (локаль ru входит в сборку).
+defaultPref("intl.locale.requested", "ru");
 defaultPref("termsofuse.bypassNotification", true);
 
 // UI-твики
@@ -81,3 +95,24 @@ defaultPref("notnova.fastproxy.latency", "{}");
 defaultPref("notnova.fastproxy.timeoutMs", 6000);
 defaultPref("notnova.fastproxy.debug", false);
 defaultPref("notnova.fastproxy.testUrls", "");
+
+// ---------------------------------------------------------------------------
+// MemSaver: очистка памяти и выгрузка фоновых вкладок
+// ---------------------------------------------------------------------------
+defaultPref("notnova.memsaver.enabled", true);
+defaultPref("notnova.memsaver.idleMs", 5000);
+
+// ---------------------------------------------------------------------------
+// Жёсткие лимиты памяти для тяжёлых сайтов (YouTube, Reddit, Gemini)
+// ---------------------------------------------------------------------------
+// Кэш видеопотока: 16 МБ вместо сотен.
+defaultPref("media.cache_size", 16384);
+// Удалять просмотренные куски видео из памяти раньше (16 МБ).
+defaultPref("media.mediasource.eviction_threshold", 16777216);
+// Защита от трекеров на максимум.
+defaultPref("browser.contentblocking.category", "strict");
+// Не предзагружать ссылки и DNS в фоне (меньше сетевого мусора в памяти).
+defaultPref("network.prefetch-next", false);
+defaultPref("network.dns.disablePrefetch", true);
+// WebGL отключён: экономит память, но сломает карты и 3D-сайты.
+defaultPref("webgl.disabled", true);

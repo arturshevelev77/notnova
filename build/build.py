@@ -62,8 +62,6 @@ trademarkInfo = { " " }
 FIREFOX_BRANDING_JS = """/* NotNova Browser branding defaults (replaces upstream Zen branding) */
 
 pref("startup.homepage_override_url", "");
-pref("startup.homepage_welcome_url", "");
-pref("startup.homepage_welcome_url.additional", "");
 
 pref("app.update.promptWaitTime", 691200);
 pref("app.update.url.manual", "");
@@ -620,6 +618,7 @@ def install_common(work: Path, args, palette_css: str | None) -> None:
     nn_dir = work / "notnova-core"
     nn_dir.mkdir(parents=True, exist_ok=True)
     shutil.copy2(ROOT / "fastproxy" / "fastproxy.js", nn_dir / "fastproxy.js")
+    shutil.copy2(ROOT / "prefs" / "memsaver.js", nn_dir / "memsaver.js")
     prefs_text = (ROOT / "prefs" / "notnova.js").read_text(encoding="utf-8")
     if args.proxies:
         proxies = json.loads(Path(args.proxies).read_text(encoding="utf-8"))
@@ -653,12 +652,32 @@ def install_common(work: Path, args, palette_css: str | None) -> None:
         shutil.copy2(ROOT / "README.md", docs / "README.md")
 
 
+
+def replace_window_icons(work: Path) -> None:
+    """Иконки окна, панели задач и загрузчика: browser/chrome/icons/default/default*.png (от Zen)."""
+    png = ROOT / "branding" / "png"
+    icons = work / "browser" / "chrome" / "icons" / "default"
+    if not icons.exists():
+        log("  window icons dir not found, skipped")
+        return
+    mapping = {16: 16, 32: 32, 48: 48, 64: 64, 128: 128}
+    for dst_size, src_size in mapping.items():
+        src = png / f"notnova-{src_size}.png"
+        dst = icons / f"default{dst_size}.png"
+        if src.exists():
+            shutil.copy2(src, dst)
+    log("  window icons replaced with NotNova")
+
 def patch_omni_files(work: Path, platform: str, args, palette_css: str | None) -> None:
+    replace_window_icons(work)
     replace = build_omni_replacements(platform, palette_css)
     browser_ja = work / "browser" / "omni.ja"
     patch_omni_ja(browser_ja, platform, palette_css, replace)
-    # Root omni.ja has no Zen branding (only third-party brand names) — left as is.
-    # Keep a copy of the theme CSS path out of the archive? It's already in install_common docs.
+    # Корневой omni.ja тоже содержит видимый текст с «Zen» (например, окно выбора профиля
+    # в chrome/*/locale/*/mozapps/profile/profileSelection.properties) — переименовываем и его.
+    root_ja = work / "omni.ja"
+    if root_ja.exists():
+        patch_omni_ja(root_ja, platform, None, {})
 
 
 # --------------------------------------------------------------------------- #
