@@ -1,0 +1,16 @@
+[
+  {
+    "id": "example-http-fra",
+    "name": "Пример: Франкфурт",
+    "type": "http",
+    "host": "203.0.113.10",
+    "port": 8080
+  },
+  {
+    "id": "example-socks-ams",
+    "name": "Пример: Амстердам",
+    "type": "socks5",
+    "host": "198.51.100.20",
+    "port": 1080
+  }
+]

@@ -1,0 +1,14 @@
+[Desktop Entry]
+Name=NotNova Browser
+Name[ru]=NotNova Browser
+Comment=Быстрый браузер на базе Zen: Material You, FastProxy и RAM-твики
+Exec=@INSTALL_DIR@/notnova-bin %u
+Icon=notnova
+Type=Application
+# libxul в этой сборке по-прежнему представляет окно как «zen» (app_id/RemotingName
+# задаётся при компиляции), поэтому указываем его, чтобы окружение находило иконку.
+StartupWMClass=zen
+StartupNotify=true
+Terminal=false
+Categories=Network;WebBrowser;
+MimeType=text/html;text/xml;application/xhtml+xml;application/xml;application/json;application/pdf;application/rss+xml;application/x-xpinstall;image/gif;image/jpeg;image/png;image/svg+xml;image/webp;image/avif;audio/ogg;audio/webm;video/ogg;video/webm;x-scheme-handler/http;x-scheme-handler/https;x-scheme-handler/about;x-scheme-handler/unknown;x-scheme-handler/chrome;x-scheme-handler/mailto;

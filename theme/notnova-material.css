@@ -1,0 +1,694 @@
+/* ==========================================================================
+   NotNova Browser — Material You theme
+   Designed for Zen Browser (Firefox 162 / Zen 1.27.x)
+   Loaded from chrome://browser/content/zen-styles/zen-branding.css via @import.
+   Palette: Material 3 baseline (violet). Override with theme/palettes/*.css
+   or rebuild with:  build/build.py --palette theme/palettes/green.css
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* ---- Material 3 baseline palette (light / dark) ---- */
+  --nn-primary: light-dark(#6750a4, #d0bcff);
+  --nn-on-primary: light-dark(#ffffff, #381e72);
+  --nn-primary-container: light-dark(#eaddff, #4f378b);
+  --nn-on-primary-container: light-dark(#21005d, #eaddff);
+  --nn-secondary: light-dark(#625b71, #ccc2dc);
+  --nn-on-secondary: light-dark(#ffffff, #332d41);
+  --nn-secondary-container: light-dark(#e8def8, #4a4458);
+  --nn-on-secondary-container: light-dark(#1d192b, #e8def8);
+  --nn-tertiary: light-dark(#7d5260, #efb8c8);
+  --nn-on-tertiary: light-dark(#ffffff, #492532);
+  --nn-tertiary-container: light-dark(#ffd8e4, #633b48);
+  --nn-on-tertiary-container: light-dark(#31111d, #ffd8e4);
+  --nn-error: light-dark(#b3261e, #f2b8b5);
+  --nn-on-error: light-dark(#ffffff, #601410);
+  --nn-surface: light-dark(#fef7ff, #141218);
+  --nn-on-surface: light-dark(#1d1b20, #e6e0e9);
+  --nn-surface-variant: light-dark(#e7e0ec, #49454f);
+  --nn-on-surface-variant: light-dark(#49454f, #cac4d0);
+  --nn-surface-container-lowest: light-dark(#ffffff, #0f0d13);
+  --nn-surface-container-low: light-dark(#f7f2fa, #1d1b20);
+  --nn-surface-container: light-dark(#f3edf7, #211f26);
+  --nn-surface-container-high: light-dark(#ece6f0, #2b2930);
+  --nn-surface-container-highest: light-dark(#e6e0e9, #36343b);
+  --nn-outline: light-dark(#79747e, #938f99);
+  --nn-outline-variant: light-dark(#cac4d0, #49454f);
+  --nn-inverse-surface: light-dark(#322f35, #e6e0e9);
+  --nn-inverse-on-surface: light-dark(#f5eff7, #322f35);
+  --nn-inverse-primary: light-dark(#d0bcff, #6750a4);
+  --nn-scrim: light-dark(rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.6));
+  --nn-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.16), 0 1px 3px 1px rgba(0, 0, 0, 0.08);
+  --nn-elevation-2: 0 1px 2px rgba(0, 0, 0, 0.16), 0 2px 6px 2px rgba(0, 0, 0, 0.1);
+  --nn-elevation-3: 0 4px 8px 3px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.2);
+
+  /* ---- Material 3 shape scale ---- */
+  --nn-radius-xs: 8px;
+  --nn-radius-s: 12px;
+  --nn-radius-m: 16px;
+  --nn-radius-l: 20px;
+  --nn-radius-xl: 28px;
+  --nn-radius-full: 999px;
+
+  /* ---- Typography ---- */
+  --nn-font: "Roboto", "Inter", "Segoe UI Variable", "SF Pro Text", "Noto Sans",
+    system-ui, -apple-system, sans-serif;
+  --nn-font-mono: "JetBrains Mono", "Cascadia Code", "Noto Sans Mono", monospace;
+
+  /* ---- Zen token mapping ---- */
+  --zen-primary-color: var(--nn-primary) !important;
+  --zen-border-radius: var(--nn-radius-l) !important;
+  --zen-background-opacity: 1 !important;
+
+  --zen-branding-bg: var(--nn-surface) !important;
+  --zen-branding-dark: #101014;
+  --zen-branding-paper: #fef7ff;
+  --zen-dialog-background: var(--nn-surface-container) !important;
+  --zen-input-border-color: var(--nn-outline-variant) !important;
+  --zen-appcontent-border: 1px solid var(--nn-outline-variant) !important;
+
+  --zen-main-browser-background: var(--nn-surface-container) !important;
+  --zen-main-browser-background-toolbar: var(--nn-surface-container) !important;
+  --zen-themed-toolbar-bg-transparent: var(--nn-surface-container) !important;
+  --zen-urlbar-background: var(--nn-surface-container-highest) !important;
+
+  --zen-colors-primary: var(--nn-primary) !important;
+  --zen-colors-primary-foreground: var(--nn-on-primary) !important;
+  --zen-colors-secondary: var(--nn-secondary-container) !important;
+  --zen-colors-tertiary: var(--nn-surface) !important;
+  --zen-colors-hover-bg: var(--nn-secondary-container) !important;
+  --zen-colors-border: var(--nn-outline-variant) !important;
+  --zen-colors-border-contrast: var(--nn-outline-variant) !important;
+  --zen-colors-input-bg: var(--nn-surface-container-highest) !important;
+  --zen-toolbar-element-bg-hover: color-mix(in srgb, var(--nn-on-surface) 8%, transparent) !important;
+  --zen-sidebar-themed-icon-fill: var(--nn-on-surface-variant) !important;
+
+  --toolbarbutton-border-radius: var(--nn-radius-full) !important;
+  --button-border-radius: var(--nn-radius-full) !important;
+  --tab-background-color-hover: color-mix(in srgb, var(--nn-on-surface) 8%, transparent) !important;
+
+  --arrowpanel-background: var(--nn-surface-container-high) !important;
+  --arrowpanel-color: var(--nn-on-surface) !important;
+  --arrowpanel-border-color: var(--nn-outline-variant) !important;
+  --panel-background: var(--nn-surface-container-high) !important;
+  --panel-color: var(--nn-on-surface) !important;
+  --panel-border-color: var(--nn-outline-variant) !important;
+  --panel-border-radius: var(--nn-radius-l) !important;
+  --panel-separator-color: var(--nn-outline-variant) !important;
+
+  --toolbar-field-background-color: var(--nn-surface-container-highest) !important;
+  --toolbar-field-focus-background-color: var(--nn-surface-container-highest) !important;
+  --toolbar-field-color: var(--nn-on-surface) !important;
+  --toolbar-field-focus-color: var(--nn-on-surface) !important;
+  --toolbar-field-border-color: transparent !important;
+  --focus-outline-color: var(--nn-primary) !important;
+  --tab-selected-color-scheme: light dark !important;
+
+  --in-content-page-background: var(--nn-surface) !important;
+  --in-content-page-color: var(--nn-on-surface) !important;
+  --in-content-box-background: var(--nn-surface-container-low) !important;
+  --in-content-box-info-background: var(--nn-surface-container) !important;
+  --in-content-accent-color: var(--nn-primary) !important;
+  --in-content-primary-button-background: var(--nn-primary) !important;
+  --in-content-primary-button-background-hover: color-mix(in srgb, var(--nn-primary) 88%, var(--nn-on-surface)) !important;
+  --in-content-primary-button-background-active: color-mix(in srgb, var(--nn-primary) 78%, var(--nn-on-surface)) !important;
+  --in-content-primary-button-text-color: var(--nn-on-primary) !important;
+  --in-content-primary-button-border-color: transparent !important;
+}
+
+/* Private windows keep a dark Material You surface with tertiary accent */
+:root[zen-private-window="true"] {
+  --zen-main-browser-background: var(--nn-surface-container-lowest) !important;
+  --zen-main-browser-background-toolbar: var(--nn-surface-container-lowest) !important;
+  --zen-themed-toolbar-bg-transparent: var(--nn-surface-container-lowest) !important;
+  --zen-primary-color: var(--nn-tertiary) !important;
+  --toolbar-field-background-color: var(--nn-surface-container) !important;
+}
+
+/* ==========================================================================
+   Surfaces & navigation
+   ========================================================================== */
+
+#navigator-toolbox,
+#zen-sidebar,
+#zen-sidebar-wrapper,
+#zen-appcontent-wrapper,
+#zen-main-app-wrapper {
+  font-family: var(--nn-font);
+}
+
+#zen-main-app-wrapper,
+#zen-browser-background {
+  background-color: var(--nn-surface-container) !important;
+}
+
+#zen-sidebar,
+#TabsToolbar,
+#PersonalToolbar,
+#nav-bar {
+  background-color: transparent !important;
+}
+
+#zen-current-workspace-indicator {
+  border-radius: var(--nn-radius-m) !important;
+  padding-inline: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1px;
+}
+
+/* ==========================================================================
+   Address bar — Material 3 search bar
+   ========================================================================== */
+
+#urlbar:not([breakout-extend]) > .urlbar-background {
+  background-color: var(--nn-surface-container-highest) !important;
+  border-radius: var(--nn-radius-full) !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  transition: background-color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+#urlbar:not([breakout-extend]):hover > .urlbar-background {
+  background-color: color-mix(in srgb, var(--nn-primary) 8%, var(--nn-surface-container-highest)) !important;
+}
+
+#urlbar[focused="true"]:not([breakout-extend]) > .urlbar-background {
+  background-color: var(--nn-surface-container-highest) !important;
+  border-color: var(--nn-primary) !important;
+  box-shadow: 0 0 0 1px var(--nn-primary), var(--nn-elevation-2) !important;
+}
+
+#urlbar[breakout-extend] > .urlbar-background {
+  background-color: var(--nn-surface-container-high) !important;
+  border-radius: var(--nn-radius-xl) !important;
+  border: 1px solid var(--nn-outline-variant) !important;
+  box-shadow: var(--nn-elevation-3) !important;
+}
+
+#urlbar[breakout-extend] #urlbar-results {
+  font-family: var(--nn-font);
+}
+
+.urlbarView-row {
+  border-radius: var(--nn-radius-s) !important;
+}
+
+.urlbarView-row[selected],
+.urlbarView-row:hover {
+  background-color: var(--nn-secondary-container) !important;
+  color: var(--nn-on-secondary-container) !important;
+}
+
+.urlbarView-row[selected] .urlbarView-title,
+.urlbarView-row[selected] .urlbarView-url,
+.urlbarView-row:hover .urlbarView-title,
+.urlbarView-row:hover .urlbarView-url {
+  color: var(--nn-on-secondary-container) !important;
+}
+
+.urlbarView-url {
+  color: var(--nn-primary) !important;
+}
+
+/* ==========================================================================
+   Tabs — rounded Material pills
+   ========================================================================== */
+
+#tabbrowser-tabs .tabbrowser-tab .tab-background {
+  border-radius: var(--nn-radius-l) !important;
+  transition: background-color 0.15s ease;
+}
+
+#tabbrowser-tabs .tabbrowser-tab:hover:not([selected]) .tab-background {
+  background-color: color-mix(in srgb, var(--nn-on-surface) 7%, transparent) !important;
+}
+
+#tabbrowser-tabs .tabbrowser-tab[selected] .tab-background,
+#tabbrowser-tabs .tabbrowser-tab[multiselected] .tab-background {
+  background-color: var(--nn-secondary-container) !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+#tabbrowser-tabs .tabbrowser-tab[selected] .tab-label,
+#tabbrowser-tabs .tabbrowser-tab[multiselected] .tab-label {
+  color: var(--nn-on-secondary-container) !important;
+  font-weight: 600 !important;
+}
+
+#tabbrowser-tabs .tabbrowser-tab[selected] .tab-icon-image {
+  opacity: 1 !important;
+}
+
+.tab-throbber,
+.tab-icon-image,
+.tab-close-button {
+  border-radius: var(--nn-radius-full) !important;
+}
+
+/* ==========================================================================
+   Toolbar buttons & menus
+   ========================================================================== */
+
+:is(#nav-bar, #TabsToolbar, #PersonalToolbar, #zen-sidebar-top-buttons) .toolbarbutton-1 {
+  border-radius: var(--nn-radius-full) !important;
+}
+
+:is(#nav-bar, #TabsToolbar, #PersonalToolbar, #zen-sidebar-top-buttons) .toolbarbutton-1:hover > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
+  background-color: color-mix(in srgb, var(--nn-on-surface) 8%, transparent) !important;
+  border-radius: var(--nn-radius-full) !important;
+}
+
+:is(menupopup, panel) {
+  --panel-background: var(--nn-surface-container-high);
+  --panel-color: var(--nn-on-surface);
+  --panel-border-color: var(--nn-outline-variant);
+  --panel-border-radius: var(--nn-radius-l);
+  --panel-separator-color: var(--nn-outline-variant);
+  --panel-item-hover-bgcolor: var(--nn-secondary-container);
+  --panel-item-active-bgcolor: color-mix(in srgb, var(--nn-primary) 24%, var(--nn-surface-container-high));
+  --panel-shortcut-color: var(--nn-on-surface-variant);
+  --panel-description-color: var(--nn-on-surface-variant);
+  font-family: var(--nn-font);
+}
+
+panelview,
+panelmultiview,
+.panel-subview-body {
+  border-radius: var(--nn-radius-l);
+}
+
+menuitem,
+menu,
+.subviewbutton,
+.panel-banner-item {
+  border-radius: var(--nn-radius-s) !important;
+}
+
+/* Dialog / modal surfaces (permissions, prompts, etc.) */
+.dialogOverlay,
+dialog,
+#commonDialog {
+  font-family: var(--nn-font);
+}
+
+/* ==========================================================================
+   Find bar, notification bars, sidebar panels
+   ========================================================================== */
+
+findbar {
+  background-color: var(--nn-surface-container-low) !important;
+  border-radius: var(--nn-radius-l) !important;
+  margin: 6px !important;
+  border: 1px solid var(--nn-outline-variant) !important;
+}
+
+findbar .findbar-textbox {
+  border-radius: var(--nn-radius-full) !important;
+  background-color: var(--nn-surface-container-highest) !important;
+  color: var(--nn-on-surface) !important;
+  border: 1px solid transparent !important;
+}
+
+notification-message,
+.notificationbox-stack notification-message {
+  border-radius: var(--nn-radius-l) !important;
+}
+
+#sidebar-box,
+#sidebar-header {
+  background-color: var(--nn-surface-container-low) !important;
+  color: var(--nn-on-surface) !important;
+  font-family: var(--nn-font);
+}
+
+#sidebar {
+  --sidebar-background-color: var(--nn-surface-container-low) !important;
+  --sidebar-text-color: var(--nn-on-surface) !important;
+}
+
+/* Scrollbars — thin Material style */
+:root {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--nn-on-surface) 30%, transparent) transparent;
+}
+
+/* ==========================================================================
+   NotNova FastProxy — UI (injected by fastproxy.js)
+   ========================================================================== */
+
+#notnova-fastproxy-button {
+  list-style-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='context-fill' d='M13 2 4 14h7l-1 8 9-12h-7z'/%3E%3C/svg%3E");
+  -moz-context-properties: fill;
+  fill: currentColor;
+}
+
+#notnova-fastproxy-button > .toolbarbutton-icon {
+  list-style-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='context-fill' d='M13 2 4 14h7l-1 8 9-12h-7z'/%3E%3C/svg%3E");
+  -moz-context-properties: fill;
+  fill: currentColor;
+}
+
+#notnova-fastproxy-button[data-active="true"] {
+  fill: var(--nn-primary) !important;
+}
+
+.nnfp-panel {
+  width: 340px;
+  max-width: 92vw;
+  padding: 16px;
+  font-family: var(--nn-font);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--nn-on-surface);
+  background: var(--nn-surface-container-high);
+  border-radius: var(--nn-radius-l);
+  box-sizing: border-box;
+}
+
+.nnfp-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.nnfp-logo {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--nn-primary), var(--nn-tertiary));
+}
+
+.nnfp-title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+  margin: 0;
+}
+
+.nnfp-sub {
+  color: var(--nn-on-surface-variant);
+  font-size: 12px;
+  margin: 0;
+}
+
+.nnfp-status {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: var(--nn-radius-s);
+  background: var(--nn-surface-container-highest);
+  color: var(--nn-on-surface-variant);
+  font-size: 12px;
+  word-break: break-word;
+}
+
+.nnfp-status[data-state="ok"] {
+  background: var(--nn-primary-container);
+  color: var(--nn-on-primary-container);
+}
+
+.nnfp-status[data-state="warn"] {
+  background: var(--nn-tertiary-container);
+  color: var(--nn-on-tertiary-container);
+}
+
+.nnfp-section-label {
+  margin: 12px 0 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--nn-on-surface-variant);
+}
+
+.nnfp-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.nnfp-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nnfp-item > .nnfp-row {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.nnfp-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--nn-radius-s);
+  background: transparent;
+  color: var(--nn-on-surface);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nnfp-row:hover {
+  background: color-mix(in srgb, var(--nn-on-surface) 8%, transparent);
+}
+
+.nnfp-row[aria-pressed="true"] {
+  background: var(--nn-secondary-container);
+  color: var(--nn-on-secondary-container);
+}
+
+.nnfp-row-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.nnfp-row-name {
+  display: block;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nnfp-row-addr {
+  display: block;
+  font-size: 11px;
+  opacity: 0.72;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nnfp-badge {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  border-radius: var(--nn-radius-full);
+  background: var(--nn-surface-container-highest);
+  color: var(--nn-on-surface-variant);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.nnfp-badge[data-good="true"] {
+  background: var(--nn-primary-container);
+  color: var(--nn-on-primary-container);
+}
+
+.nnfp-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: var(--nn-outline);
+}
+
+.nnfp-row[aria-pressed="true"] .nnfp-dot {
+  background: var(--nn-primary);
+}
+
+.nnfp-del {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--nn-on-surface-variant);
+  font-size: 16px;
+  line-height: 26px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.nnfp-del:hover {
+  background: color-mix(in srgb, var(--nn-error) 16%, transparent);
+  color: var(--nn-error);
+}
+
+.nnfp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.nnfp-btn {
+  flex: 1 1 auto;
+  padding: 9px 14px;
+  border: 1px solid var(--nn-outline);
+  border-radius: var(--nn-radius-full);
+  background: transparent;
+  color: var(--nn-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nnfp-btn:hover {
+  background: color-mix(in srgb, var(--nn-primary) 8%, transparent);
+}
+
+.nnfp-btn[data-primary="true"] {
+  border-color: var(--nn-primary);
+  background: var(--nn-primary);
+  color: var(--nn-on-primary);
+}
+
+.nnfp-btn[data-primary="true"]:hover {
+  background: color-mix(in srgb, var(--nn-primary) 88%, var(--nn-on-surface));
+}
+
+.nnfp-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.nnfp-form {
+  display: none;
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: var(--nn-radius-m);
+  background: var(--nn-surface-container-highest);
+}
+
+.nnfp-form[data-open="true"] {
+  display: block;
+}
+
+.nnfp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.nnfp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+  font-size: 11px;
+  color: var(--nn-on-surface-variant);
+}
+
+.nnfp-field[data-span="2"] {
+  grid-column: span 2;
+}
+
+.nnfp-input,
+.nnfp-select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid var(--nn-outline-variant);
+  border-radius: var(--nn-radius-xs);
+  background: var(--nn-surface-container-low);
+  color: var(--nn-on-surface);
+  font: inherit;
+  font-size: 13px;
+}
+
+.nnfp-input:focus,
+.nnfp-select:focus {
+  outline: 2px solid var(--nn-primary);
+  outline-offset: -1px;
+}
+
+.nnfp-hint {
+  margin: 8px 0 0;
+  font-size: 11px;
+  color: var(--nn-on-surface-variant);
+}
+
+.nnfp-footer {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--nn-outline-variant);
+  font-size: 11px;
+  color: var(--nn-on-surface-variant);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.nnfp-kbd {
+  font-family: var(--nn-font-mono);
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--nn-surface-container-highest);
+}
+
+/* App-menu entry */
+#appMenu-notnova-fastproxy-button {
+  list-style-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='context-fill' d='M13 2 4 14h7l-1 8 9-12h-7z'/%3E%3C/svg%3E");
+  -moz-context-properties: fill;
+  fill: currentColor;
+  -moz-box-ordinal-group: 100;
+}
+
+/* ==========================================================================
+   FIXES: огромная молния/кнопка FastProxy, нескроллящаяся панель, прозрачное меню
+   ========================================================================== */
+
+/* Иконка молнии: фиксированный размер вместо «на весь контейнер» */
+#notnova-fastproxy-button > .toolbarbutton-icon,
+#appMenu-notnova-fastproxy-button > .toolbarbutton-icon,
+#appMenu-notnova-fastproxy-button .toolbarbutton-icon {
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+}
+
+/* Панель FastProxy: не выше экрана и скроллится */
+panel:has(.nnfp-panel) {
+  max-height: calc(100vh - 40px) !important;
+}
+
+.nnfp-panel {
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+/* Меню приложения: непрозрачный фон, без просвечивания страницы */
+#appMenu-popup,
+#appMenu-popup .panel-viewcontainer,
+#appMenu-popup .panel-viewstack,
+#appMenu-popup .panel-mainview,
+#appMenu-mainView {
+  background-color: var(--nn-surface-container-high) !important;
+  opacity: 1 !important;
+}
