@@ -76,11 +76,6 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="${{ github.event.inputs.tag || github.ref_name }}"
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "NotNova $TAG" --target "$GITHUB_SHA" --notes "NotNova — форк Zen Browser (на базе Firefox).
-
-Файлы:
-- NotNova-*-x86_64.AppImage — Linux, запускается без установки
-- NotNova-*-linux-x86_64.tar.xz — Linux, распаковать и запустить notnova-bin
-- NotNova-*-windows-x86_64-setup.exe — установщик для Windows
-- NotNova-*-windows-x86_64.zip — portable-версия для Windows (запуск notnova.exe)"
+          NOTES="NotNova — форк Zen Browser (на базе Firefox). Файлы: AppImage (Linux), tar.xz (Linux), setup.exe (установщик Windows), zip (portable Windows)."
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "NotNova $TAG" --target "$GITHUB_SHA" --notes "$NOTES"
           gh release upload "$TAG" dist/* --clobber
