@@ -2,7 +2,7 @@
   <img src="branding/png/notnova-256.png" alt="NotNova logo" width="128" height="128">
 </p>
 
-# NotNova
+<h1 align="center">NotNova</h1>
 
 **NotNova** — форк [Zen Browser](https://github.com/zen-browser/desktop) (на базе Firefox). Проект добавляет собственную тему оформления в стиле Material You, твики производительности и приватности, а также модуль **FastProxy** для быстрого выбора прокси.
 
