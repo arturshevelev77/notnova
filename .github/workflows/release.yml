@@ -1,0 +1,86 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Версия релиза, например v1.27.1b"
+        required: true
+        default: "v1.27.1b"
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Установка инструментов
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full zip nsis
+
+      - name: Сборка Linux и Windows архивов
+        run: python3 build/build.py --platform all --out "$GITHUB_WORKSPACE/dist"
+
+      - name: Сборка AppImage
+        run: |
+          V=$(cat VERSION)
+          curl -sL -o appimagetool https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x appimagetool
+          sh build/resources/linux/make-appimage.sh "$V" "$GITHUB_WORKSPACE/dist" "$GITHUB_WORKSPACE/appimagetool"
+
+      - name: Сборка установщика installer.exe (NSIS)
+        run: |
+          V=$(cat VERSION)
+          rm -rf stage && mkdir stage
+          unzip -q "dist/NotNova-$V-windows-x86_64.zip" -d stage
+          makensis \
+            -DSTAGE_DIR="$GITHUB_WORKSPACE/stage/NotNova-$V-windows-x86_64" \
+            -DVERSION="$V" \
+            -DOUT_FILE="$GITHUB_WORKSPACE/dist/NotNova-$V-windows-x86_64-setup.exe" \
+            build/resources/windows/installer.nsi
+
+      - name: Список артефактов
+        run: ls -lh dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: notnova-release
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: notnova-release
+          path: dist
+
+      - name: Публикация GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "NotNova $TAG" --target "$GITHUB_SHA" --notes "NotNova — форк Zen Browser (на базе Firefox).
+
+Файлы:
+- NotNova-*-x86_64.AppImage — Linux, запускается без установки
+- NotNova-*-linux-x86_64.tar.xz — Linux, распаковать и запустить notnova-bin
+- NotNova-*-windows-x86_64-setup.exe — установщик для Windows
+- NotNova-*-windows-x86_64.zip — portable-версия для Windows (запуск notnova.exe)"
+          gh release upload "$TAG" dist/* --clobber
